@@ -126,6 +126,11 @@ HINDI_FEMALE_VOICES = [
     VoiceInfo("hf_beta", "h", "female", "hindi", "Hindi female - beta"),
 ]
 
+# French Voices (phonemized by espeak-ng)
+FRENCH_FEMALE_VOICES = [
+    VoiceInfo("ff_siwis", "f", "female", "french", "French female - Siwis"),
+]
+
 # Aggregate voice lists
 MALE_VOICES = [v.name for v in AMERICAN_MALE_VOICES + BRITISH_MALE_VOICES]
 FEMALE_VOICES = [v.name for v in AMERICAN_FEMALE_VOICES + BRITISH_FEMALE_VOICES + SPECIAL_VOICES]
@@ -140,6 +145,7 @@ ALL_VOICE_INFO = (
     + SPECIAL_VOICES
     + HINDI_MALE_VOICES
     + HINDI_FEMALE_VOICES
+    + FRENCH_FEMALE_VOICES
 )
 
 ALL_VOICES = [v.name for v in ALL_VOICE_INFO]

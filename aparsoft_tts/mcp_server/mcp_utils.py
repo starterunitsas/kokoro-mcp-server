@@ -465,6 +465,35 @@ VOICE_CHARACTERISTICS = {
         "voice_sha256": "63c0a1a6",
         "special_notes": "🇮🇳 Hindi voice - alternative to hf_alpha",
     },
+    # French Female Voice
+    "ff_siwis": {
+        "name": "Siwis",
+        "gender": "Female",
+        "accent": "French",
+        "quality_grade": "B",
+        "training_hours": "H (1-10 hours)",
+        "overall_grade": "B-",
+        "characteristics": [
+            "Native French female voice",
+            "Clear, neutral articulation",
+            "Phonemized with espeak-ng (fr-fr)",
+        ],
+        "best_for": [
+            "French narration",
+            "French tutorials and presentations",
+            "French voice-overs",
+        ],
+        "avoid_for": [
+            "English content",
+        ],
+        "speed_recommendations": {
+            "narration": {"speed": 1.0, "reason": "Natural French pacing"},
+        },
+        "sample_texts": [
+            "Bonjour et bienvenue dans cette vidéo.",
+        ],
+        "special_notes": "🇫🇷 Only French voice available in Kokoro-82M",
+    },
     # Hindi Male Voices
     "hm_omega": {
         "name": "Omega",
@@ -812,10 +841,12 @@ def get_all_voices_comparison() -> dict[str, Any]:
                 "american": [v for v in ALL_VOICES if v.startswith(("am_", "af_"))],
                 "british": [v for v in ALL_VOICES if v.startswith(("bm_", "bf_"))],
                 "hindi": [v for v in ALL_VOICES if v.startswith(("hm_", "hf_"))],
+                "french": [v for v in ALL_VOICES if v.startswith(("fm_", "ff_"))],
             },
             "by_language": {
                 "english": [v for v in ALL_VOICES if v.startswith(("am_", "af_", "bm_", "bf_"))],
                 "hindi": [v for v in ALL_VOICES if v.startswith(("hm_", "hf_"))],
+                "french": [v for v in ALL_VOICES if v.startswith(("fm_", "ff_"))],
             },
         },
         "voice_details": {},
