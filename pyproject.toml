@@ -7,7 +7,7 @@ name = "aparsoft-tts"
 version = "1.0.0"
 description = "Multi-Engine Text-to-Speech Solution with Kokoro (English), Indic Parler-TTS (Hindi/21 Indic languages), and OpenVoice (Voice Cloning) - MCP Server & API"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.10,<3.13"  # numpy<2 has no wheels for Python 3.13+
 license = {text = "Apache-2.0"}
 authors = [
     {name = "Aparsoft", email = "contact@aparsoft.com"}
@@ -48,7 +48,7 @@ dependencies = [
     "librosa>=0.10.0",
     "numpy>=1.24.0,<2.0.0",
     "scipy>=1.10.0",
-    "pydantic>=2.0.0",
+    "pydantic>=2.11,<2.12",  # mcp 1.16 imports a helper removed in later pydantic
     "pydantic-settings>=2.0.0",
     "structlog>=24.0.0",
     "python-json-logger>=2.0.7",
@@ -57,8 +57,8 @@ dependencies = [
 [project.optional-dependencies]
 # MCP Server support
 mcp = [
-    "fastmcp>=2.0.0",
-    "mcp>=1.2.0",
+    "fastmcp>=2.12.4,<2.13",  # the server uses the FastMCP 2.x API
+    "mcp>=1.16,<1.17",
 ]
 
 # Speech-to-Text support (OpenAI Whisper)
